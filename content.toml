@@ -1,0 +1,88 @@
+# Every word on the site lives in this file. Edit it, then run: python build.py
+
+[site]
+title = "Saikat Halder, complaints and customer support"
+description = "Complaints analyst with 5+ years in customer support across fintech, telecom and e-commerce. Based in West Bengal, India, and open to remote roles."
+
+[person]
+name = "Saikat Halder"
+headline = "I find out what went wrong, decide what’s fair, and write the reply."
+intro = "I’m a complaints analyst with 5+ years in customer support, including about three years in fintech at Revolut. I’m based in West Bengal, India, and I’m looking for remote work."
+email = "saikathiii09@gmail.com"
+linkedin = "https://www.linkedin.com/in/ronnie52"
+
+[case]
+title = "How I work a complaint"
+[[case.steps]]
+title = "Trace it"
+text = "I follow the case from the first alert through each action taken and each detail collected, until the root cause is clear."
+[[case.steps]]
+title = "Ask"
+text = "When the record doesn’t explain itself, I go to the teams who own the missing piece instead of passing the complaint along."
+[[case.steps]]
+title = "Decide"
+text = "I uphold the complaint or I don’t, based on the evidence, and work out redress where it is due."
+[[case.steps]]
+title = "Reply"
+text = "I write the final response in plain language that meets the regulations, and send it before the deadline."
+
+[[jobs]]
+company = "Revolut"
+role = "Complaints Analyst"
+dates = "Aug 2025 to Nov 2026"
+points = [
+  "Took retail and business complaints from internal escalation through investigation to the final decision.",
+  "Decided whether to uphold each complaint, explained why to the customer, and provided redress where it was due.",
+  "Worked on fraud, chargeback, crypto and account-restriction complaints, including cases from lawyers and the ombudsman.",
+  "Worked remotely with managers and teams across Europe.",
+]
+[[jobs]]
+company = "Revolut"
+role = "Chat Support, Payments"
+dates = "Dec 2023 to Aug 2025"
+points = [
+  "Resolved stuck and failed payments, including cases where money had already left the account.",
+  "Helped customers with declined cards, card order charges and top-up fees.",
+]
+[[jobs]]
+company = "ETech, for Verizon"
+role = "Chat Support"
+dates = "Jan 2023 to Dec 2023"
+points = ["Supported telecom customers over chat."]
+[[jobs]]
+company = "TTEC, for eBay UK"
+role = "Customer Support"
+dates = "Feb 2019 to Oct 2021"
+points = ["Supported eBay UK customers, moving to remote work in 2020."]
+
+[[skills]]
+name = "Complaints"
+items = "Root cause analysis, final response letters, redress, ombudsman and legal cases"
+[[skills]]
+name = "Payments"
+items = "Failed payments, chargebacks, Visa and Mastercard dispute reason codes"
+[[skills]]
+name = "Tools"
+items = "CRM, Jira, Slack, Google Workspace"
+
+[[languages]]
+name = "English"
+greeting = "Hello"
+code = "en"
+[[languages]]
+name = "Bengali"
+greeting = "নমস্কার"
+code = "bn"
+[[languages]]
+name = "Hindi"
+greeting = "नमस्ते"
+code = "hi"
+
+[[projects]]
+name = "This website"
+text = "A static site generator written in Python. It checks the content file for mistakes, fills in the template, and publishes through GitHub Actions."
+url = ""
+
+[[education]]
+name = "BCA (online), Amity University"
+dates = "In progress, expected 2028"
