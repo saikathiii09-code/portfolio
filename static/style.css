@@ -1,0 +1,73 @@
+/* Modelled on the Indian inland letter: one blue sheet, folded into panels,
+   with a ruled address block on the outside. */
+@font-face { font-family: Anek; src: url(fonts/anek-latin.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: Anek; src: url(fonts/anek-bangla.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0980-09FF, U+200C-200D; }
+@font-face { font-family: Anek; src: url(fonts/anek-devanagari.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0900-097F; }
+
+:root {
+  --desk: #eef3f5;
+  --sheet: #bfd9e8;
+  --flap: #a9cadd;
+  --ink: #10265c;
+  --rule: #5d83a8;
+  --gap: clamp(1.25rem, 5vw, 4.5rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--desk); color: var(--ink); font: 400 1.125rem/1.55 Anek, "Segoe UI", sans-serif; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+ul, ol { padding: 0; list-style: none; }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 1; }
+
+.letter { max-width: 72rem; margin: clamp(0rem, 4vw, 3.5rem) auto; background: var(--sheet); }
+.panel { padding: clamp(2.5rem, 6vw, 5rem) var(--gap); }
+/* The fold between two panels */
+.panel + .panel, main { border-top: 1px dashed var(--rule); }
+
+h1 { font-weight: 700; font-stretch: 78%; font-size: clamp(2.7rem, 8.4vw, 6.5rem); line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-weight: 650; font-stretch: 85%; font-size: clamp(1.7rem, 3vw, 2.25rem); line-height: 1.1; }
+h3 { font-weight: 650; font-size: 1.3rem; line-height: 1.25; }
+p, li, dd { max-width: 62ch; }
+
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; padding-top: 2rem; }
+.name { font-weight: 650; }
+nav { display: flex; gap: 1.5rem; }
+h1, .intro { grid-column: 1 / -1; }
+h1 { margin-top: clamp(2.5rem, 8vw, 6rem); }
+.intro { font-size: 1.3rem; line-height: 1.45; margin-top: 1rem; }
+
+.steps { counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2.5rem; }
+.steps li { counter-increment: step; }
+.steps h3::before { content: counter(step) ". "; }
+.steps p { margin-top: .5rem; font-size: 1.05rem; }
+
+.split { display: grid; grid-template-columns: 1fr 2.4fr; gap: 2rem; }
+.job + .job { margin-top: 2.75rem; }
+.job ul { margin-top: .75rem; padding-left: 1.1rem; list-style: disc; }
+.job li + li { margin-top: .35rem; }
+.item + .item { margin-top: 2rem; }
+
+dl > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; }
+dl > div + div { margin-top: 1rem; }
+dt { font-weight: 650; }
+.languages { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin-top: 3rem; }
+.languages span { display: block; font-size: 2.4rem; font-weight: 650; line-height: 1.4; }
+
+.address { background: var(--flap); display: grid; grid-template-columns: 1fr 2.4fr; gap: 2rem; }
+address { font-style: normal; font-size: clamp(1.2rem, 3vw, 1.75rem); }
+address > * { display: block; padding: .8rem 0 .35rem; border-bottom: 1px solid var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+address a:hover { border-bottom-width: 3px; padding-bottom: calc(.35rem - 2px); }
+
+@media (max-width: 52rem) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .split, .address { grid-template-columns: 1fr; }
+}
+@media (max-width: 34rem) {
+  .steps, .hero { grid-template-columns: 1fr; }
+  dl > div { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { body, .letter, .address { background: #fff; } nav, .skip { display: none; } }
