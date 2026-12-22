@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta name="theme-color" content="#bfd9e8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="letter">
+
+<header class="panel hero">
+  <p class="name">{{ person.name }}</p>
+  <nav aria-label="Page sections">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <h1>{{ person.headline }}</h1>
+  <p class="intro">{{ person.intro }}</p>
+</header>
+
+<main id="main">
+<section class="panel">
+  <h2>{{ case.title }}</h2>
+  <ol class="steps">
+    {% for step in case.steps %}
+    <li><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="panel split" id="work">
+  <h2>Work</h2>
+  <div>
+    {% for job in jobs %}
+    <article class="job">
+      <h3>{{ job.role }}</h3>
+      <p class="meta">{{ job.company }}<br>{{ job.dates }}</p>
+      <ul>
+        {% for point in job.points %}
+        <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel split" id="skills">
+  <h2>Skills</h2>
+  <div>
+    <dl>
+      {% for skill in skills %}
+      <div><dt>{{ skill.name }}</dt><dd>{{ skill['items'] }}</dd></div>
+      {% endfor %}
+    </dl>
+    <ul class="languages" aria-label="Languages">
+      {% for language in languages %}
+      <li><span lang="{{ language.code }}">{{ language.greeting }}</span>{{ language.name }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="panel split">
+  <h2>Projects and study</h2>
+  <div>
+    {% for project in projects %}
+    <article class="item">
+      <h3>{% if project.url %}<a href="{{ project.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h3>
+      <p>{{ project.text }}</p>
+    </article>
+    {% endfor %}
+    {% for course in education %}
+    <article class="item"><h3>{{ course.name }}</h3><p>{{ course.dates }}</p></article>
+    {% endfor %}
+  </div>
+</section>
+</main>
+
+<footer class="panel address" id="contact">
+  <h2>Write to me</h2>
+  <address>
+    <span>{{ person.name }}</span>
+    <a href="mailto:{{ person.email }}">{{ person.email }}</a>
+    <a href="{{ person.linkedin }}">LinkedIn profile</a>
+  </address>
+</footer>
+
+</div>
+</body>
+</html>
